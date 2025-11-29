@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公司类型分类</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义颜色和字体 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        accent: '#8B5CF6',
+                        neutral: '#64748B',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+            }
+            .sidebar-link {
+                @apply flex items-center gap-3 p-4 text-gray-700 hover:bg-primary hover:text-white rounded-lg transition-all duration-300;
+            }
+            .sidebar-link.active {
+                @apply bg-primary text-white;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans min-h-screen flex flex-col">
+    <div class="flex flex-1 overflow-hidden">
+        <!-- 左侧导航栏 -->
+        <aside class="w-64 bg-white shadow-lg hidden md:block p-5 overflow-y-auto">
+            <div class="mb-8">
+                <h2 class="text-xl font-bold text-gray-800 mb-6">导航菜单</h2>
+                
+                <nav>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="#" class="sidebar-link active">
+                                <i class="fa fa-home w-5 text-center"></i>
+                                <span>公司营业执照</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="sidebar-link">
+                                <i class="fa fa-building w-5 text-center"></i>
+                                <span>校企合作书</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="sidebar-link">
+                                <i class="fa fa-map-marker w-5 text-center"></i>
+                                <span>地区分布</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="sidebar-link">
+                                <i class="fa fa-phone w-5 text-center"></i>
+                                <span>联系我们</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="sidebar-link">
+                                <i class="fa fa-info-circle w-5 text-center"></i>
+                                <span>关于平台</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <!-- 二维码联系模块 -->
+            <div class="mt-auto pt-6 border-t border-gray-200">
+                <div class="bg-gray-50 p-4 rounded-lg text-center">
+                    <div class="w-16 h-16 mx-auto rounded-full overflow-hidden mb-3">
+                        <img src="头像.jpg" alt="小梦头像" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-semibold text-gray-800">小阳</h3>
+                    <p class="text-sm text-gray-500 mb-3">业务合作</p>
+                    
+                    <!-- 二维码 -->
+                    <div class="w-36 h-36 mx-auto bg-white p-2 mb-3">
+                        <div class="w-full h-full flex items-center justify-center">
+                            <img src="小阳.png" alt="二维码" class="max-w-full max-h-full">
+                        </div>
+                    </div>
+                    
+                    <p class="text-xs text-gray-600">扫一扫上面的二维码图案，加我为朋友。</p>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- 主内容区 -->
+        <main class="flex-1 overflow-y-auto p-4 md:p-8">
+            <!-- 移动端菜单按钮 -->
+            <div class="md:hidden mb-6">
+                <button class="bg-primary text-white p-2 rounded-lg">
+                    <i class="fa fa-bars"></i> 菜单
+                </button>
+            </div>
+            
+            <!-- 页面标题 -->
+            <header class="text-center mb-12">
+                <h1 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-gray-800 mb-3">公司营业执照类型分类</h1>
+                <p class="text-gray-600 max-w-2xl mx-auto">浏览各类企业分类，快速找到您感兴趣的行业领域</p>
+            </header>
+            
+            <!-- 卡片网格布局 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- 建筑 -->
+                <a href="建筑.html">
+                    <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover">
+                    <div class="h-3 bg-green-500"></div>
+                    <div class="p-6 text-center">
+                        <i class="fa fa-building-o text-4xl text-green-500 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">建筑</h3>
+                        <p class="text-gray-500 text-sm mt-2">建筑工程相关企业</p>
+                    </div>
+                </div>
+            </a>
+                
+                <!-- 设备 -->
+                <a href="设备.html">
+                    <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover">
+                    <div class="h-3 bg-blue-500"></div>
+                    <div class="p-6 text-center">
+                        <i class="fa fa-cogs text-4xl text-blue-500 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">设备</h3>
+                        <p class="text-gray-500 text-sm mt-2">设备制造与销售企业</p>
+                    </div>
+                </div>
+                </a>
+                
+                <!-- 幼儿园 -->
+                <a href="幼儿园.html">
+                    <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover">
+                    <div class="h-3 bg-pink-500"></div>
+                    <div class="p-6 text-center">
+                        <i class="fa fa-child text-4xl text-pink-500 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">幼儿园</h3>
+                        <p class="text-gray-500 text-sm mt-2">学前教育机构</p>
+                    </div>
+                </div>
+                </a>
+                
+                <!-- 物流 -->
+                <a href="物流.html">
+                    <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover">
+                    <div class="h-3 bg-yellow-500"></div>
+                    <div class="p-6 text-center">
+                        <i class="fa fa-truck text-4xl text-yellow-500 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">物流</h3>
+                        <p class="text-gray-500 text-sm mt-2">货物运输与配送企业</p>
+                    </div>
+                </div>
+                </a>
+                
+                <!-- 网络科技 -->
+                <a href="网络科技.html">
+                    <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover">
+                    <div class="h-3 bg-purple-500"></div>
+                    <div class="p-6 text-center">
+                        <i class="fa fa-wifi text-4xl text-purple-500 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">网络科技</h3>
+                        <p class="text-gray-500 text-sm mt-2">互联网与科技企业</p>
+                    </div>
+                </div>
+                </a>
+                
+                <!-- 汽修 -->
+                <a href="汽修.html">
+                    <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover">
+                    <div class="h-3 bg-gray-500"></div>
+                    <div class="p-6 text-center">
+                        <i class="fa fa-wrench text-4xl text-gray-500 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">汽修</h3>
+                        <p class="text-gray-500 text-sm mt-2">汽车维修服务企业</p>
+                    </div>
+                </div>
+                </a>
+                
+                <!-- 传媒 -->
+                <a href="传媒.html">
+                    <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover">
+                    <div class="h-3 bg-red-500"></div>
+                    <div class="p-6 text-center">
+                        <i class="fa fa-newspaper-o text-4xl text-red-500 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">传媒</h3>
+                        <p class="text-gray-500 text-sm mt-2">媒体传播相关企业</p>
+                    </div>
+                </div>
+                </a>
+                
+                <!-- 酒店 -->
+                <a href="酒店.html">
+                    <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover">
+                    <div class="h-3 bg-amber-500"></div>
+                    <div class="p-6 text-center">
+                        <i class="fa fa-hotel text-4xl text-amber-500 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">酒店</h3>
+                        <p class="text-gray-500 text-sm mt-2">住宿与 hospitality 企业</p>
+                    </div>
+                </div>
+                </a>
+                
+                <!-- 生物 -->
+                <a href="生物.html">
+                    <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover">
+                    <div class="h-3 bg-emerald-500"></div>
+                    <div class="p-6 text-center">
+                        <i class="fa fa-leaf text-4xl text-emerald-500 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">生物</h3>
+                        <p class="text-gray-500 text-sm mt-2">生物技术相关企业</p>
+                    </div>
+                </div>
+                </a>
+                
+                <!-- 食品 -->
+                <a href="食品.html">
+                    <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover">
+                    <div class="h-3 bg-orange-500"></div>
+                    <div class="p-6 text-center">
+                        <i class="fa fa-cutlery text-4xl text-orange-500 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">食品</h3>
+                        <p class="text-gray-500 text-sm mt-2">食品生产与销售企业</p>
+                    </div>
+                </div>
+                
+                </a>
+                <!-- 体育 -->
+                <a href="体育.html">
+                    <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover">
+                    <div class="h-3 bg-teal-500"></div>
+                    <div class="p-6 text-center">
+                        <i class="fa fa-futbol-o text-4xl text-teal-500 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">体育</h3>
+                        <p class="text-gray-500 text-sm mt-2">体育产业相关企业</p>
+                    </div>
+                </div>
+                </a>
+                
+                <!-- 养老 -->
+                <a href="养老.html">
+                    <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover">
+                    <div class="h-3 bg-indigo-500"></div>
+                    <div class="p-6 text-center">
+                        <i class="fa fa-heartbeat text-4xl text-indigo-500 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">养老</h3>
+                        <p class="text-gray-500 text-sm mt-2">养老服务相关机构</p>
+                    </div>
+                </div>
+                
+                </a>
+                <!-- 旅游 -->
+               <a href="旅游.html">
+                 <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover">
+                    <div class="h-3 bg-cyan-500"></div>
+                    <div class="p-6 text-center">
+                        <i class="fa fa-plane text-4xl text-cyan-500 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">旅游</h3>
+                        <p class="text-gray-500 text-sm mt-2">旅游服务相关企业</p>
+                    </div>
+                </div>
+               </a>
+                
+                <!-- 商贸 -->
+                <a href="商贸.html">
+                    <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover">
+                    <div class="h-3 bg-blue-700"></div>
+                    <div class="p-6 text-center">
+                        <i class="fa fa-bank text-4xl text-blue-700 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">商贸</h3>
+                        <p class="text-gray-500 text-sm mt-2">商贸服务相关企业</p>
+                    </div>
+                </div>
+                </a>
+                
+                <!-- 教育 -->
+                <a href="教育.html">
+                    <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover">
+                    <div class="h-3 bg-rose-500"></div>
+                    <div class="p-6 text-center">
+                        <i class="fa fa-graduation-cap text-4xl text-rose-500 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">教育</h3>
+                        <p class="text-gray-500 text-sm mt-2">教育培训机构</p>
+                    </div>
+                </div>
+                </a>
+                
+                <!-- 医疗 -->
+                <a href="医疗.html">
+                    <div class="bg-white rounded-lg overflow-hidden card-shadow card-hover">
+                    <div class="h-3 bg-emerald-600"></div>
+                    <div class="p-6 text-center">
+                        <i class="fa fa-medkit text-4xl text-emerald-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">医疗</h3>
+                        <p class="text-gray-500 text-sm mt-2">医疗健康相关企业</p>
+                    </div>
+                </div>
+            </div>
+                </a>
+            
+            <!-- 移动端二维码模块 -->
+            <div class="mt-10 md:hidden">
+                <div class="bg-white p-4 rounded-lg shadow-md text-center max-w-xs mx-auto">
+                    <div class="w-16 h-16 mx-auto rounded-full overflow-hidden mb-3">
+                        <img src="https://picsum.photos/id/1005/200/200" alt="小梦头像" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-semibold text-gray-800">小梦</h3>
+                    <p class="text-sm text-gray-500 mb-3">业务合作</p>
+                    
+                    <!-- 二维码 -->
+                    <div class="w-36 h-36 mx-auto bg-white p-2 mb-3 border border-gray-200">
+                        <div class="w-full h-full flex items-center justify-center">
+                            <img src="https://picsum.photos/id/237/200/200" alt="二维码" class="max-w-full max-h-full">
+                        </div>
+                    </div>
+                    
+                    <p class="text-xs text-gray-600">扫一扫上面的二维码图案，加我为朋友。</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer class="py-6 bg-gray-800 text-white text-center">
+        <p>© 2026 公司类型分类导航 | 所有权利保留</p>
+    </footer>
+</body>
+</html>
